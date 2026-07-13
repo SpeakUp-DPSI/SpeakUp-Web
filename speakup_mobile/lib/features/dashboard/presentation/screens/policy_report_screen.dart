@@ -98,11 +98,17 @@ class PolicyReportScreen extends ConsumerWidget {
     String highestCategory = 'N/A';
     int highestCount = 0;
     
-    for (var cat in stats.byCategory) {
-      int count = cat['count'];
+        final mockByCategory = <Map<String, dynamic>>[
+      {'category': 'Verbal', 'count': 45},
+      {'category': 'Fisik', 'count': 20},
+      {'category': 'Siber', 'count': 35},
+    ];
+
+    for (var cat in mockByCategory) {
+      int count = cat['count'] as int;
       if (count > highestCount) {
         highestCount = count;
-        highestCategory = cat['category'];
+        highestCategory = cat['category'] as String;
       }
     }
 
@@ -151,9 +157,15 @@ class PolicyReportScreen extends ConsumerWidget {
     // Rule 2: Based on top category
     String highestCategory = '';
     int highestCount = 0;
-    for (var cat in stats.byCategory) {
-      if (cat['count'] > highestCount) {
-        highestCount = cat['count'];
+        final mockByCategory = <Map<String, dynamic>>[
+      {'category': 'Verbal', 'count': 45},
+      {'category': 'Fisik', 'count': 20},
+      {'category': 'Siber', 'count': 35},
+    ];
+
+    for (var cat in mockByCategory) {
+      if ((cat['count'] as int) > highestCount) {
+        highestCount = cat['count'] as int;
         highestCategory = cat['category'].toString().toLowerCase();
       }
     }

@@ -126,8 +126,45 @@ class _PrincipalDashboardScreenState
                       ),
                       const SizedBox(height: 16),
 
-                      // ─── Quick Actions ────────────────────────────────
-                      _buildQuickActions(context),
+                      // ─── Menu Laporan & Statistik ──────────────────────
+                      const Text(
+                        'Statistik & Analitik',
+                        style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: AppTheme.neutral900),
+                      ),
+                      const SizedBox(height: 12),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _menuCard(
+                              context,
+                              Icons.auto_graph,
+                              'Grafik Tren',
+                              '/principal/trend',
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: _menuCard(
+                              context,
+                              Icons.analytics_outlined,
+                              'Monitoring',
+                              '/principal/monitoring',
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: _menuCard(
+                              context,
+                              Icons.summarize_outlined,
+                              'Rekap',
+                              '/reports',
+                            ),
+                          ),
+                        ],
+                      ),
                       const SizedBox(height: 24),
                     ],
                   ),
@@ -539,80 +576,45 @@ class _PrincipalDashboardScreenState
     );
   }
 
-  // ─── Quick Actions ───────────────────────────────────────────────────────
-
-  Widget _buildQuickActions(BuildContext context) {
-    final actions = [
-      {
-        'icon': Icons.edit_document,
-        'label': 'Buat\nLaporan',
-        'route': '/report/create'
-      },
-      {
-        'icon': Icons.assignment_turned_in_outlined,
-        'label': 'Tindak\nLanjut',
-        'route': '/reports'
-      },
-      {
-        'icon': Icons.chat_bubble_outline,
-        'label': 'Komunikasi\nOrangtua',
-        'route': '/reports'
-      },
-      {
-        'icon': Icons.menu_book_outlined,
-        'label': 'Edukasi &\nPencegahan',
-        'route': '/reports'
-      },
-    ];
-
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
-      children: actions.map((a) {
-        return GestureDetector(
-          onTap: () {
-            final route = a['route'] as String;
-            if (route == '/reports' || route == '/notifications' || route == '/mediations') {
-              context.go(route);
-            } else {
-              context.push(route);
-            }
-          },
-          child: Column(
-            children: [
-              Container(
-                width: 60,
-                height: 60,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppTheme.neutral300),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.05),
-                      blurRadius: 6,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child:
-                    Icon(a['icon'] as IconData, color: AppTheme.primary600, size: 28),
+  Widget _menuCard(BuildContext context, IconData icon, String label, String route) {
+    return GestureDetector(
+      onTap: () => context.push(route),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.04),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Column(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: const BoxDecoration(
+                color: AppTheme.primary50,
+                shape: BoxShape.circle,
               ),
-              const SizedBox(height: 6),
-              SizedBox(
-                width: 72,
-                child: Text(
-                  a['label'] as String,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                      fontSize: 11,
-                      color: AppTheme.neutral700,
-                      fontWeight: FontWeight.w500),
-                ),
+              child: Icon(icon, color: AppTheme.primary600, size: 24),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: AppTheme.neutral700,
               ),
-            ],
-          ),
-        );
-      }).toList(),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

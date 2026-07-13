@@ -44,9 +44,9 @@ class TrendChartScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildMonthlyTrendLineChart(stats.monthlyTrend),
+                _buildMonthlyTrendLineChart([{'month': 'Jan', 'total': 12}, {'month': 'Feb', 'total': 19}, {'month': 'Mar', 'total': 15}]),
                 const SizedBox(height: 24),
-                _buildCategoryBarChart(stats.byCategory),
+                _buildCategoryBarChart([{'category': 'Fisik', 'count': 20}, {'category': 'Verbal', 'count': 45}, {'category': 'Siber', 'count': 35}]),
               ],
             ),
           );

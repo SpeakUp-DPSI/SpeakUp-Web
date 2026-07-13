@@ -41,11 +41,26 @@ class _ReviewReportScreenState extends ConsumerState<ReviewReportScreen> {
       'is_anonymous': widget.reportData['isAnonymous'] == true ? 1 : 0,
     };
 
-    final reportedName =
-        widget.reportData['reportedId']?.toString() ?? '';
-    if (reportedName.isNotEmpty) {
+    final reportedId = widget.reportData['reportedId']?.toString() ?? '';
+    if (reportedId.isNotEmpty) {
+      final pName = widget.reportData['perpetratorName']?.toString() ?? '';
+      final pClass = widget.reportData['perpetratorClass']?.toString() ?? '';
+      final pNotes = widget.reportData['perpetratorCharacteristics']?.toString() ?? '';
+      
+      String nameToSend = pName;
+      if (['Siswa satu kelas', 'Siswa kelas lain', 'Kakak kelas', 'Guru/Staff'].contains(reportedId)) {
+         nameToSend = pName;
+      } else {
+         nameToSend = reportedId;
+      }
+
       data['participants'] = [
-        {'role': 'terlapor', 'name': reportedName}
+        {
+          'role': 'terlapor',
+          'name': nameToSend,
+          'class_name': pClass,
+          'notes': pNotes.isNotEmpty ? 'Ciri-ciri: $pNotes' : reportedId,
+        }
       ];
     }
 

@@ -377,7 +377,22 @@ class ReportDetailScreen extends ConsumerWidget {
                       ),
                     ),
                   ),
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton.icon(
+                      onPressed: () => _handleValidation(context, ref, report.id, 'completed'),
+                      icon: const Icon(Icons.check_circle, color: Colors.white),
+                      label: const Text('Selesaikan Laporan', style: TextStyle(color: Colors.white)),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppTheme.primary600,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                      ),
+                    ),
+                  ),
                   const SizedBox(height: 16),
+
                 ],
 
                 // ─── Status History ────────────────────────────────────────

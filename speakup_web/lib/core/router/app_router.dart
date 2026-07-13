@@ -27,6 +27,7 @@ import '../../features/followup/presentation/screens/create_follow_up_screen.dar
 import '../../features/dashboard/presentation/screens/admin_audit_log_screen.dart';
 import '../../features/dashboard/presentation/screens/principal_recap_screen.dart';
 import '../../features/dashboard/presentation/screens/principal_monitoring_screen.dart';
+import '../../features/dashboard/presentation/screens/trend_chart_screen.dart';
 import '../../features/authentication/presentation/providers/auth_provider.dart';
 
 import 'route_observer.dart';
@@ -255,6 +256,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/principal/monitoring',
         builder: (context, state) => const PrincipalMonitoringScreen(),
+      ),
+
+      GoRoute(
+        path: '/principal/trend',
+        builder: (context, state) => const TrendChartScreen(),
       ),
     ],
   );

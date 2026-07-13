@@ -253,39 +253,7 @@ class _TeacherDashboardScreenState
                       ),
                       const SizedBox(height: 16),
 
-                      // ─── Quick Actions (Carousel style) ──────────────
-                      Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: Row(
-                            children: [
-                              _quickAction(
-                                  context,
-                                  Icons.edit_document,
-                                  'Manajemen\nLaporan',
-                                  '/reports'),
-                              const SizedBox(width: 24),
-                              _quickAction(
-                                  context,
-                                  Icons.verified_outlined,
-                                  'Validasi\nLaporan',
-                                  '/reports'),
-                              const SizedBox(width: 24),
-                              _quickAction(
-                                  context,
-                                  Icons.find_in_page_outlined,
-                                  'Pemeriksaan\nBukti',
-                                  '/reports'),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 16),
+
 
                       // ─── Jadwal Mediasi ───────────────────────────────
                       Container(
@@ -542,45 +510,6 @@ class _TeacherDashboardScreenState
                     overflow: TextOverflow.ellipsis),
               ],
             ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // ─── Quick Action ─────────────────────────────────────────────────────────
-
-  Widget _quickAction(
-      BuildContext context, IconData icon, String label, String route) {
-    return GestureDetector(
-      onTap: () {
-        // Shell branch routes use go(), full-screen routes use push()
-        if (route == '/reports' || route == '/notifications' || route == '/mediations') {
-          context.go(route);
-        } else {
-          context.push(route);
-        }
-      },
-      child: Column(
-        children: [
-          Container(
-            width: 64,
-            height: 64,
-            decoration: BoxDecoration(
-              color: AppTheme.primary50,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppTheme.primary100),
-            ),
-            child: Icon(icon, color: AppTheme.primary600, size: 30),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-                fontSize: 11,
-                color: AppTheme.neutral700,
-                fontWeight: FontWeight.w500),
           ),
         ],
       ),

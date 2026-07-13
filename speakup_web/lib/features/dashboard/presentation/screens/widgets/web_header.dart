@@ -27,13 +27,24 @@ class WebHeader extends StatelessWidget implements PreferredSizeWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: AppTheme.neutral900,
-            ),
+          Row(
+            children: [
+              if (context.canPop()) ...[
+                IconButton(
+                  icon: const Icon(Icons.arrow_back, color: AppTheme.neutral900),
+                  onPressed: () => context.pop(),
+                ),
+                const SizedBox(width: 8),
+              ],
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: AppTheme.neutral900,
+                ),
+              ),
+            ],
           ),
           Row(
             children: [
