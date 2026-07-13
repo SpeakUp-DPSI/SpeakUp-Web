@@ -34,3 +34,4 @@ Sejak pull terakhir, berikut adalah fitur dan perbaikan yang ditambahkan:
 - Penambahan endpoint `GET /api/mediations` untuk mengambil seluruh mediasi user yang aktif tanpa harus mengakses dari list report.
 - Perbaikan sinkronisasi respons API untuk mendukung multi-role mediasi.
 
+# SpeakUp-Web
